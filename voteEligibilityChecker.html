@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Eligibility Checker</title>
+    <style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+                    rgba(172, 44, 44, 0.6),
+                    rgba(0,0,0,0.6)
+                ),
+                url("data:image/jpeg;base64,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");
+                background-size: cover;
+        background-position: center;
+    }
+
+    .card {
+        background: rgb(190, 125, 125);
+        padding: 40px 35px;
+        width: 350px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+    h3 {
+        margin-top: 15px;
+        font-size: 16px;
+        color: #444;
+    }
+</style>
+
+</head>
+<body>
+    <body>
+    <div class="card">
+        <h2>Vote Eligibility Checker</h2>
+        <input type="number" id="age" placeholder="Enter Your Age">
+        <button onclick="checkVote()">Check</button>
+        <h3 id="result"></h3>
+    </div>
+</body>
+
+    <script>
+        function checkVote(){
+            let age=document.getElementById("age").value;
+            age=Number(age);//convert string to number
+
+            if(age===0){
+                document.getElementById("result").innerHTML="Please Enter Your Age";
+            }else if(age>=18){
+                document.getElementById("result").innerHTML="You are eligible to vote";
+            }
+            else{
+                document.getElementById("result").innerHTML="You are not eligible to vote"
+            }
+            
+        }
+    </script>
+</body>
+</html>
